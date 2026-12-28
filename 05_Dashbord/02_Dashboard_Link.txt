@@ -1,0 +1,39 @@
+============================================================
+KIMIA FARMA BUSINESS PERFORMANCE ANALYSIS
+INTERACTIVE DASHBOARD
+============================================================
+
+PROJECT INFORMATION
+------------------------------------------------------------
+Developer       : Ully Artha Veronica Sirait
+Program         : Project-Based Virtual Internship
+Role            : Big Data Analyst
+Company         : Kimia Farma
+Platform        : Rakamin Academy
+Analysis Period : 2020–2023
+
+TECHNOLOGY STACK
+------------------------------------------------------------
+Data Processing : Google BigQuery
+Data Analysis   : SQL
+Visualization   : Google Looker Studio
+
+DASHBOARD ACCESS
+------------------------------------------------------------
+Dashboard Name  : Kimia Farma Business Performance Analysis
+Access Type     : Public Viewer 
+Dashboard Link  : https://datastudio.google.com/reporting/22a5c504-c2ea-4929-8cb0-9b24fd528157
+
+DASHBOARD FEATURES
+------------------------------------------------------------
+- 6 Key Performance Indicators (KPIs)
+- 7 Business Performance Visualizations
+- 4 Interactive Filter Controls
+- Cross-Filter Interactivity
+- Executive Summary
+- Geographic Performance Analysis
+- Customer Experience Analysis
+
+============================================================
+END OF DOCUMENT
+============================================================
