@@ -110,7 +110,7 @@ Additional analytical variables were developed across four dimensions:
 - Customer rating features
 - Inventory features
 
-### Financial Metrics
+### Financial and Analytical Metrics
 
 | Metric | Calculation |
 |---|---|
@@ -122,7 +122,7 @@ Additional analytical variables were developed across four dimensions:
 | Average Transaction Value | Total Net Sales / Total Transactions |
 | Rating Gap | Branch Rating − Transaction Rating |
 
-Estimated net profit is calculated using the gross profit percentage assumptions provided in the project guidelines. It does not represent audited accounting net income.
+Estimated net profit is calculated using an analytical assumption based on the gross profit percentage tiers provided in the project guidelines. It does not represent audited accounting net income.
 
 ### 6.4 Analytical Table Validation
 
@@ -155,13 +155,15 @@ The exploratory analysis covers the following business dimensions:
 
 ## 8. Interactive Dashboard
 
-![Kimia Farma Dashboard](05_Dashboard/03_Dashboard_Preview.png)
+### Dashboard Preview
+
+![Kimia Farma Business Performance Dashboard](./05_Dashbord/03_Dashboard_Preview.png)
 
 ### Dashboard Access
 
 - [Interactive Looker Studio Dashboard](https://datastudio.google.com/reporting/22a5c504-c2ea-4929-8cb0-9b24fd528157)
-- [Dashboard PDF](05_Dashboard/01_Kimia_Farma_Business_Performance_Dashboard.pdf)
-- [Dashboard Access Documentation](05_Dashboard/02_Dashboard_Link.txt)
+- [Download Dashboard PDF](./05_Dashbord/01_Kimia_Farma_Business_Performance_Dashboard.pdf)
+- [Dashboard Access Documentation](./05_Dashbord/02_Dashboard_Link.txt)
 
 ### Dashboard Features
 
@@ -173,12 +175,26 @@ The exploratory analysis covers the following business dimensions:
 - Geographic profit distribution
 - Customer experience analysis
 
+### Dashboard Visualizations
+
+| Visualization | Business Purpose |
+|---|---|
+| Donut Chart | Net sales contribution by branch category |
+| Scatter Plot | Relationship between branch sales and profit margin |
+| Horizontal Bar Chart | Top 10 provinces by net sales |
+| Horizontal Bar Chart | Top 10 provinces by transactions |
+| Line Chart | Annual revenue comparison |
+| Table | Top 5 branches with high branch ratings and low transaction ratings |
+| Geographic Map | Estimated profit distribution across Indonesia |
+
 ### Interactive Filters
 
 - Year
 - Province
 - Branch Category
 - Product Category
+
+The dashboard uses Indonesian regional number formatting, where M represents billion, jt represents million, and rb represents thousand.
 
 ## 9. Key Business Results
 
@@ -202,31 +218,47 @@ The exploratory analysis covers the following business dimensions:
 
 ## 10. Key Business Insights
 
-### Stable Annual Revenue
+### 10.1 Stable Annual Revenue
 
-Annual net sales remained relatively stable throughout the analysis period, with 2022 recording the highest annual revenue.
+Annual net sales remained relatively stable throughout the analysis period, with 2022 recording the highest annual revenue of approximately IDR 80.58 billion.
 
-### Geographic Revenue Concentration
+### 10.2 Geographic Revenue Concentration
 
 West Java generated approximately IDR 94.87 billion in net sales, representing around 29.5% of total revenue.
 
-### Balanced Branch Category Contribution
+This highlights the importance of West Java as a major market within the observed branch network.
 
-The three branch categories contributed relatively evenly to overall net sales, with pharmacies accounting for approximately 33.9%.
+### 10.3 Balanced Branch Category Contribution
 
-### Branch Performance Variation
+The three branch categories contributed relatively evenly to overall net sales.
+
+| Branch Category | Sales Contribution |
+|---|---:|
+| Apotek | 33.9% |
+| Klinik & Apotek | 33.1% |
+| Klinik-Apotek-Laboratorium | 33.0% |
+
+### 10.4 Branch Performance Variation
 
 The relationship between branch revenue and profit margin highlights opportunities to improve both sales performance and profitability across individual branches.
 
-### Customer Experience Gap
+Branch-level benchmarking can support the identification of relatively high-performing and underperforming branches.
+
+### 10.5 Customer Experience Gap
 
 The average transaction rating was 4.00, compared with an average branch rating of approximately 4.45.
 
 Several branches with a perfect branch rating of 5.00 recorded considerably lower transaction ratings, indicating potential customer experience improvement opportunities.
 
-### Profitability and Discount Management
+### 10.6 Profitability and Discount Management
 
 A total of 8,017 transactions generated negative estimated profit, highlighting the importance of evaluating discount policies against estimated product profitability.
+
+### 10.7 Product Portfolio Performance
+
+Revenue-based ABC segmentation identified 85 products contributing approximately 80% of total net sales.
+
+This segmentation provides a basis for prioritizing product performance monitoring while considering clinical importance and customer needs.
 
 ## 11. Business Recommendations
 
@@ -236,7 +268,7 @@ A total of 8,017 transactions generated negative estimated profit, highlighting 
 | Geographic Strategy | Protect West Java's revenue contribution while exploring opportunities in other provinces. |
 | Branch Optimization | Benchmark high-performing branches and investigate underperforming branches. |
 | Customer Experience | Prioritize service evaluations at branches with substantial rating gaps. |
-| Discount Management | Review discount policies to reduce negative-profit transactions. |
+| Discount Management | Review discount policies to reduce negative estimated-profit transactions. |
 | Product Strategy | Use revenue-based product segmentation to support portfolio decisions while considering clinical importance. |
 | Inventory Management | Improve inventory data coverage and evaluate stock availability alongside sales demand. |
 
@@ -250,7 +282,7 @@ kimia-farma-business-performance-analysis/
 │   ├── 02_Data_Cleaning_Transformation/
 │   └── 03_Exploratory_Data_Analysis/
 │
-├── 05_Dashboard/
+├── 05_Dashbord/
 │   ├── 01_Kimia_Farma_Business_Performance_Dashboard.pdf
 │   ├── 02_Dashboard_Link.txt
 │   └── 03_Dashboard_Preview.png
@@ -258,11 +290,19 @@ kimia-farma-business-performance-analysis/
 └── README.md
 ```
 
+### SQL Scripts
+
+- [Data Quality Assessment](./03_SQL_Scripts/01_Data_Quality_Assessment/)
+- [Data Cleaning and Transformation](./03_SQL_Scripts/02_Data_Cleaning_Transformation/)
+- [Exploratory Data Analysis](./03_SQL_Scripts/03_Exploratory_Data_Analysis/)
+
 ## 13. Project Limitations
 
-- Financial profitability is estimated using the provided gross profit percentage assumptions.
+- Financial profitability is estimated using assumptions based on the provided gross profit percentage tiers.
+- Estimated net profit does not account for all operating expenses, taxes, or other accounting adjustments.
 - Inventory data does not contain a time dimension, limiting historical stock analysis.
 - Unmatched inventory attributes are retained as missing values.
+- Inventory attributes attached to transaction records should not be summed across transactions as independent stock quantities.
 - Observed relationships are descriptive and do not establish causality.
 - The dashboard uses Indonesian regional number formatting.
 - BigQuery Sandbox tables are subject to expiration policies.
@@ -271,7 +311,9 @@ kimia-farma-business-performance-analysis/
 
 This project demonstrates an end-to-end business intelligence workflow, from raw data preparation and SQL-based analysis to interactive dashboard development and business recommendations.
 
-The results provide a comprehensive overview of Kimia Farma's business performance during 2020–2023 and highlight opportunities in regional strategy, profitability management, branch optimization, and customer experience.
+The results provide a comprehensive overview of Kimia Farma's business performance during 2020–2023 and highlight opportunities in regional strategy, profitability management, branch optimization, product portfolio management, and customer experience.
+
+By integrating multiple datasets and transforming raw information into actionable insights, this project demonstrates the application of data analytics and business intelligence to support data-driven decision-making.
 
 ## 15. Author
 
@@ -290,3 +332,7 @@ GitHub: [verronica12](https://github.com/verronica12)
 Kimia Farma and Rakamin Academy for providing the learning opportunity and project materials through the Big Data Analyst Project-Based Virtual Internship program.
 
 *This project was developed for educational and professional portfolio purposes.*
+
+---
+
+**From zero become one by data.**
